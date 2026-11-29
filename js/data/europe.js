@@ -17,7 +17,7 @@ window.alcoholData.push({
 window.alcoholData.push({
     "countryCode": "826",
     "countryName": "스코틀랜드",
-    "flag": "U+1F3F4 U+E0067 U+E0062 U+E0073 U+E0063 U+E0074 U+E007F",
+    "flag": "SCO",
     "drinkName": "스카치 위스키 (Scotch Whisky)",
     "type": "스코틀랜드산 곡물 증류주",
     "ingredient": "스카치 위스키는 엄선된 천연 원료만을 사용합니다. 증류소 입지의 핵심인 맑은 물, 싱글 몰트의 고소한 풍미를 내는 보리 맥아, 블렌디드 위스키의 바탕이 되는 밀·옥수수 등 기타 곡물이 쓰입니다. 여기에 맥아 건조 시 훈연향을 입히는 천연 연료 이탄(피트), 당분을 알코올로 바꾸고 과일·꽃향기를 내는 에스테르 성분을 생성하는 효모가 더해져 지역별 개성을 완성합니다.",
