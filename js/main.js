@@ -339,6 +339,13 @@ function getPageContent(drink, page) {
       <div class="info-block"><div class="info-heading">PRODUCTION METHOD</div><p class="info-text">${escapeHTML(drink.method)}</p></div>
       <div class="info-block"><div class="info-heading">HISTORY</div><p class="info-text">${escapeHTML(drink.history)}</p></div>
       <div class="info-block"><div class="info-heading">CULTURAL SIGNIFICANCE</div><p class="info-text">${escapeHTML(drink.culture)}</p></div>
+            ${drink.foodPairing ? `
+        <div class="info-block">
+          <div class="info-heading">함께 먹는 음식</div>
+          <p class="info-text"><strong>${escapeHTML(drink.foodPairing.name)}</strong></p>
+          <p class="info-text">${escapeHTML(drink.foodPairing.description)}</p>
+        </div>
+      ` : ''}
     </div>`;
 }
 
