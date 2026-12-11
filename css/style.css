@@ -129,3 +129,88 @@ button { font: inherit; }
   .pamphlet-content { padding: 22px 23px 20px; }
   .drink-image-area { height: 195px; }
 }
+
+/* ==================================
+   AMERICAS TRAVEL GUIDE
+   ================================== */
+
+.travel-page {
+    color: #493b33;
+}
+
+.travel-heading {
+    margin-bottom: 18px;
+}
+
+.travel-heading span {
+    color: #a17a42;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.travel-heading h2 {
+    margin: 10px 0 5px;
+    color: #542b2b;
+    font: 600 34px var(--serif);
+}
+
+.travel-heading p {
+    margin: 0;
+    color: #98764c;
+    font-size: 12px;
+}
+
+.travel-spot {
+    display: flex;
+    gap: 13px;
+    padding: 13px 0;
+    border-bottom: 1px solid #d8cbb3;
+}
+
+.travel-spot-number {
+    flex-shrink: 0;
+    color: #a17a42;
+    font: 600 20px var(--serif);
+}
+
+.travel-spot-content h3 {
+    margin: 0 0 6px;
+    color: #542b2b;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.travel-spot-content p {
+    margin: 0;
+    color: #65554a;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.travel-highlight {
+    margin: 18px 0;
+    padding: 14px;
+    background: #e9dfce;
+    border-left: 3px solid #b99a61;
+}
+
+.travel-highlight p {
+    margin: 7px 0 0;
+    color: #542b2b;
+    font-size: 12px;
+    line-height: 1.8;
+    font-weight: 500;
+}
+
+.travel-tip {
+    margin-top: 15px;
+    padding: 13px;
+    border: 1px solid #c9b995;
+}
+
+.travel-tip p {
+    margin: 7px 0 0;
+    color: #65554a;
+    font-size: 11px;
+    line-height: 1.8;
+}
