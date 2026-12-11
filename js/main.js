@@ -206,19 +206,21 @@ function getCountryDrink(code) {
   if (!country) return null;
   const drink = getDrinkByCode(code) || {};
   return {
-    ...country,
-    ...drink,
-    countryCode: country.code,
-    countryName: drink.countryName || country.name,
-    flag: drink.flag || country.flag,
-    drinkName: drink.drinkName || country.drinkName,
-    type: drink.type || '자료 준비 중',
-    ingredient: drink.ingredient || '자료 준비 중',
-    method: drink.method || '자료 준비 중',
-    history: drink.history || '자료 준비 중',
-    culture: drink.culture || '자료 준비 중',
-    image: drink.image || ''
-  };
+  ...country,
+  ...drink,
+  countryCode: country.code,
+  countryName: drink.countryName || country.name,
+  flag: drink.flag || country.flag,
+  drinkName: drink.drinkName || country.drinkName,
+  type: drink.type || '자료 준비 중',
+  ingredient: drink.ingredient || '자료 준비 중',
+  method: drink.method || '자료 준비 중',
+  history: drink.history || '자료 준비 중',
+  culture: drink.culture || '자료 준비 중',
+  image: drink.image || '',
+  region: country.region,
+  drinkingTip: drink.drinkingTip || ''
+};
 }
 
 function validateProjectData() {
