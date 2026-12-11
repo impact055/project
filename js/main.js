@@ -351,13 +351,96 @@ function getPageContent(drink, page) {
     </div>`;
 }
 
+function closeTipModal() {
+  const modal = document.getElementById('tip-modal');
+
+  if (modal) {
+    modal.remove();
+  }
+}
+
+function openTipModal() {
+  if (
+    !selectedCountry ||
+    selectedCountry.region !== 'Asia' ||
+    !selectedCountry.drinkingTip
+  ) return;
+
+  closeTipModal();
+
+  const panelFrame = infoContainer?.querySelector('.panel-frame');
+
+  if (!panelFrame) return;
+
+  panelFrame.insertAdjacentHTML('beforeend', `
+    <div class="tip-modal-overlay" id="tip-modal"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="tip-modal-title">
+
+      <section class="tip-modal-card">
+
+        <button class="tip-modal-close"
+                type="button"
+                aria-label="TIP 닫기">×</button>
+
+        <div class="tip-modal-kicker">
+          WORLD WIDE BAR · DRINKING ETIQUETTE
+        </div>
+
+        <div class="tip-modal-ornament">✦</div>
+
+        <h2 id="tip-modal-title">
+          ${escapeHTML(selectedCountry.flag)}
+          ${escapeHTML(selectedCountry.countryName)}의 주도 문화
+        </h2>
+
+        <p>
+          ${escapeHTML(selectedCountry.drinkingTip)}
+        </p>
+
+        <div class="tip-modal-note">
+          ※ 지역과 세대, 모임의 성격에 따라 관습은 달라질 수 있습니다.
+        </div>
+
+      </section>
+    </div>
+  `);
+
+  const modal = document.getElementById('tip-modal');
+
+  modal.querySelector('.tip-modal-close')
+    ?.addEventListener('click', closeTipModal);
+
+  modal.addEventListener('click', (event) => {
+    if (event.target === modal) {
+      closeTipModal();
+    }
+  });
+}
+
 function renderPamphlet() {
   if (!selectedCountry || !pamphletContent) return;
-  pamphletContent.innerHTML = getPageContent(selectedCountry, currentPage);
+
+  closeTipModal();
+
+  pamphletContent.innerHTML =
+    getPageContent(selectedCountry, currentPage);
+
   pamphletContent.scrollTop = 0;
+
   pageCounter.textContent = `0${currentPage} / 03`;
+
   prevButton.disabled = currentPage === 1;
   nextButton.disabled = currentPage === 3;
+
+  const tipButton = document.getElementById('open-tip');
+
+  if (tipButton) {
+    tipButton.hidden =
+      selectedCountry.region !== 'Asia' ||
+      !selectedCountry.drinkingTip;
+  }
 }
 
 function createWorldMap(worldData) {
@@ -441,9 +524,20 @@ if (document.getElementById('close-pamphlet')) {
 }
 if (prevButton) prevButton.addEventListener('click', () => changePage(-1));
 if (nextButton) nextButton.addEventListener('click', () => changePage(1));
+const tipButton = document.getElementById('open-tip');
+
+if (tipButton) {
+  tipButton.addEventListener('click', openTipModal);
+}
 document.addEventListener('keydown', (event) => {
   if (!selectedCountry) return;
-  if (event.key === 'Escape') closePamphlet();
+  if (event.key === 'Escape') {
+  if (document.getElementById('tip-modal')) {
+    closeTipModal();
+  } else {
+    closePamphlet();
+  }
+}
   if (event.key === 'ArrowLeft') changePage(-1);
   if (event.key === 'ArrowRight') changePage(1);
 });
