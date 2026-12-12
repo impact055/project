@@ -130,6 +130,111 @@ button { font: inherit; }
   .drink-image-area { height: 195px; }
 }
 
+/* TIP BUTTON */
+.tip-button {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  min-width: 62px;
+  padding: 8px 15px;
+  border: 1px solid #b99a61;
+  color: #80513e;
+  background: rgba(185, 154, 97, .10);
+  font: 600 9px var(--sans);
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.tip-button:hover {
+  color: #f4eddf;
+  background: #542b2b;
+  border-color: #80513e;
+}
+
+.tip-button[hidden] {
+  display: none;
+}
+
+/* TIP POPUP BACKGROUND */
+.tip-modal-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(35, 24, 23, .68);
+}
+
+/* TIP POPUP BOX */
+.tip-modal-card {
+  position: relative;
+  width: min(100%, 330px);
+  max-height: 82%;
+  overflow-y: auto;
+  padding: 32px 25px 25px;
+  color: #493b33;
+  background: #f3ecdf;
+  border: 1px solid #b99a61;
+  outline: 1px solid rgba(211, 181, 123, .45);
+  outline-offset: -6px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .28);
+  text-align: center;
+}
+
+/* CLOSE BUTTON */
+.tip-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  color: #674237;
+  background: transparent;
+  font: 27px/1 var(--serif);
+  cursor: pointer;
+}
+
+/* POPUP TEXT */
+.tip-modal-kicker {
+  color: #9b7545;
+  font: 600 8px/1.6 var(--sans);
+  letter-spacing: 1.7px;
+}
+
+.tip-modal-ornament {
+  margin: 15px 0 8px;
+  color: #b99a61;
+  font: 19px var(--serif);
+}
+
+.tip-modal-card h2 {
+  margin: 0 0 17px;
+  color: #542b2b;
+  font: 600 21px/1.4 var(--sans);
+}
+
+.tip-modal-card p {
+  margin: 0;
+  color: #493b33;
+  font: 12px/2 var(--sans);
+  text-align: left;
+  white-space: pre-line;
+}
+
+.tip-modal-note {
+  margin-top: 17px;
+  padding-top: 12px;
+  border-top: 1px solid #d4c5a8;
+  color: #927d66;
+  font: 10px/1.7 var(--sans);
+  text-align: left;
+}
+
 /* ==================================
    AMERICAS TRAVEL GUIDE
    ================================== */
