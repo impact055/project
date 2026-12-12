@@ -295,10 +295,28 @@ function closePamphlet() {
   if (mapContainer) mapContainer.querySelectorAll('.country.is-selected').forEach((node) => node.classList.remove('is-selected'));
 }
 
+// 국가별 팜플렛 페이지 수 결정
+function getPageCount(drink) {
+    // 아메리카 국가 중 여행 데이터가 있는 국가만 4페이지
+    if (drink.region === "Americas" && drink.travelGuide) {
+        return 4;
+    }
+
+    // 나머지 국가는 기존처럼 3페이지
+    return 3;
+}
+
 function changePage(direction) {
-  if (!selectedCountry) return;
-  currentPage = Math.max(1, Math.min(3, currentPage + direction));
-  renderPamphlet();
+    if (!selectedCountry) return;
+
+    const maxPage = getPageCount(selectedCountry);
+
+    currentPage = Math.max(
+        1,
+        Math.min(maxPage, currentPage + direction)
+    );
+
+    renderPamphlet();
 }
 
 function imageMarkup(drink) {
@@ -311,6 +329,7 @@ function imageMarkup(drink) {
 }
 
 function getPageContent(drink, page) {
+  // 1페이지: 표지
   if (page === 1) {
     return `
       <div class="pamphlet-page cover-page">
@@ -324,6 +343,7 @@ function getPageContent(drink, page) {
       </div>`;
   }
 
+  // 2페이지: 국가 및 재료
   if (page === 2) {
     return `
       <div class="pamphlet-page">
@@ -335,20 +355,72 @@ function getPageContent(drink, page) {
       </div>`;
   }
 
-  return `
-    <div class="pamphlet-page">
-      <div class="page-label">02 · STORY & CULTURE</div>
-      <div class="info-block"><div class="info-heading">PRODUCTION METHOD</div><p class="info-text">${escapeHTML(drink.method)}</p></div>
-      <div class="info-block"><div class="info-heading">HISTORY</div><p class="info-text">${escapeHTML(drink.history)}</p></div>
-      <div class="info-block"><div class="info-heading">CULTURAL SIGNIFICANCE</div><p class="info-text">${escapeHTML(drink.culture)}</p></div>
-            ${drink.foodPairing ? `
+  // 3페이지: 제조법, 역사, 문화
+  if (page === 3) {
+    return `
+      <div class="pamphlet-page">
+        <div class="page-label">02 · STORY & CULTURE</div>
+        <div class="info-block"><div class="info-heading">PRODUCTION METHOD</div><p class="info-text">${escapeHTML(drink.method)}</p></div>
+        <div class="info-block"><div class="info-heading">HISTORY</div><p class="info-text">${escapeHTML(drink.history)}</p></div>
+        <div class="info-block"><div class="info-heading">CULTURAL SIGNIFICANCE</div><p class="info-text">${escapeHTML(drink.culture)}</p></div>
+        ${drink.foodPairing ? `
+          <div class="info-block">
+            <div class="info-heading">함께 먹는 음식</div>
+            <p class="info-text"><strong>${escapeHTML(drink.foodPairing.name)}</strong></p>
+            <p class="info-text">${escapeHTML(drink.foodPairing.description)}</p>
+          </div>
+        ` : ''}
+      </div>`;
+  }
+
+  // 4페이지: 아메리카 여행 가이드
+  if (page === 4 && drink.travelGuide) {
+    const guide = drink.travelGuide;
+
+    return `
+      <div class="pamphlet-page travel-page">
+        <div class="page-label">03 · TRAVEL GUIDE</div>
+
+        <h2 class="travel-heading">
+          ${escapeHTML(drink.countryName)} 전통주 여행
+        </h2>
+
         <div class="info-block">
-          <div class="info-heading">함께 먹는 음식</div>
-          <p class="info-text"><strong>${escapeHTML(drink.foodPairing.name)}</strong></p>
-          <p class="info-text">${escapeHTML(drink.foodPairing.description)}</p>
+          <div class="info-heading">TRAVEL REGION</div>
+          <p class="info-text">${escapeHTML(guide.region)}</p>
         </div>
-      ` : ''}
-    </div>`;
+
+        <div class="info-block">
+          <div class="info-heading">MUST-VISIT PLACES</div>
+          ${guide.spots.map((spot, index) => `
+            <div class="travel-spot">
+              <div class="travel-spot-number">0${index + 1}</div>
+              <div class="travel-spot-content">
+                <strong>${escapeHTML(spot.name)}</strong>
+                <p class="info-text">${escapeHTML(spot.description)}</p>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="travel-highlight">
+          <div class="info-heading">RECOMMENDED ROUTE</div>
+          <p class="info-text">${escapeHTML(guide.route)}</p>
+        </div>
+
+        <div class="info-block">
+          <div class="info-heading">LOCAL FOOD</div>
+          <p class="info-text">${escapeHTML(guide.food)}</p>
+        </div>
+
+        <div class="travel-tip">
+          <div class="info-heading">TRAVEL TIP</div>
+          <p class="info-text">${escapeHTML(guide.tip)}</p>
+        </div>
+      </div>`;
+  }
+
+  return '';
 }
 
 function closeTipModal() {
@@ -423,16 +495,25 @@ function renderPamphlet() {
   if (!selectedCountry || !pamphletContent) return;
 
   closeTipModal();
+  const totalPages = getPageCount(selectedCountry);
 
   pamphletContent.innerHTML =
     getPageContent(selectedCountry, currentPage);
 
   pamphletContent.scrollTop = 0;
 
-  pageCounter.textContent = `0${currentPage} / 03`;
+  if (pageCounter) {
+    pageCounter.textContent =
+      `${String(currentPage).padStart(2, '0')} / ${String(totalPages).padStart(2, '0')}`;
+  }
 
-  prevButton.disabled = currentPage === 1;
-  nextButton.disabled = currentPage === 3;
+  if (prevButton) {
+    prevButton.disabled = currentPage === 1;
+  }
+
+  if (nextButton) {
+    nextButton.disabled = currentPage === totalPages;
+  }
 
   const tipButton = document.getElementById('open-tip');
 
@@ -442,6 +523,7 @@ function renderPamphlet() {
       !selectedCountry.drinkingTip;
   }
 }
+
 
 function createWorldMap(worldData) {
   if (!mapContainer) return;
