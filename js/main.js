@@ -421,29 +421,31 @@ function getPageContent(drink, page) {
   return '';
 }
 
+
 function renderPamphlet() {
   if (!selectedCountry || !pamphletContent) return;
-  pamphletContent.innerHTML = getPageContent(selectedCountry, currentPage);
+
+  const totalPages = getPageCount(selectedCountry);
+
+  pamphletContent.innerHTML =
+    getPageContent(selectedCountry, currentPage);
+
   pamphletContent.scrollTop = 0;
- 
-function renderPamphlet() {
-    if (!selectedCountry || !pamphletContent) return;
 
-    const totalPages = getPageCount(selectedCountry);
-
-    pamphletContent.innerHTML =
-        getPageContent(selectedCountry, currentPage);
-
-    pamphletContent.scrollTop = 0;
-
+  if (pageCounter) {
     pageCounter.textContent =
-        `${String(currentPage).padStart(2, '0')} / ${String(totalPages).padStart(2, '0')}`;
+      `${String(currentPage).padStart(2, '0')} / ${String(totalPages).padStart(2, '0')}`;
+  }
 
+  if (prevButton) {
     prevButton.disabled = currentPage === 1;
+  }
+
+  if (nextButton) {
     nextButton.disabled = currentPage === totalPages;
+  }
 }
 
-}
 
 function createWorldMap(worldData) {
   if (!mapContainer) return;
