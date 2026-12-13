@@ -135,29 +135,3 @@ GitHub Pages: 웹사이트 배포
 
 4개의 기능을 최종적으로 조장이 오류 테스트(Review) 및 통합(Merge)
 
-
-6. 프로젝트 파일 구조
-
-project/
-├── index.html
-├── README.md
-├── css/
-│   └── style.css
-├── js/
-│   ├── main.js
-│   ├── hangover-popup.js
-│   └── data/
-│       ├── oceania.js
-│       ├── asia.js
-│       ├── europe.js
-│       ├── africa.js
-│       └── americas.js
-├── images/
-│   ├── oceania/
-│   ├── asia/
-│   ├── europe/
-│   ├── africa/
-│   ├── americas/
-│   └── hangover/
-└── research/
-    └── sources.md
